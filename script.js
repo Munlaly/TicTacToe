@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const content = document.querySelector('#content-wrapper');
+
     const dialog = (function (){
         const htmlReference = document.querySelector('dialog');
         const form =  htmlReference.querySelector('form');
@@ -16,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             input2.value = '';
 
             hide();
+            content.style.display = 'flex';
         });
 
         const show = () => htmlReference.showModal();
@@ -25,8 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return {show, hide, getP1Name, getP2Name};
     })();
+
     
-    dialog.show();
-    console.log(dialog.getP1Name());
-    console.log(dialog.getP2Name());
+    
+    // content.style.display = 'none';
+    // dialog.show();
 });
