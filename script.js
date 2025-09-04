@@ -62,11 +62,15 @@ document.addEventListener('DOMContentLoaded', () => {
             gameEnded = false;
             message.innerText = "It's player 1's turn"
             const cells = board.querySelectorAll('.game-cell');
+
+            // handle game
             cells.forEach((cell) => {
                 cell.addEventListener('click', () => {
                     if(!cell.innerHTML && !moved){
                         cell.appendChild(generateImg(currentPlayer));
                         moved = true;
+
+                        //check for winner
                         if (checkWinner(currentPlayer === 1 ? 'X' : 'O')) {
                             message.innerText = `Player ${currentPlayer} wins!`;
                             gameEnded = true;
@@ -79,9 +83,41 @@ document.addEventListener('DOMContentLoaded', () => {
                             updateScores();
                             return;
                         }
+
+                        // check for draw
+                        if (isDraw()) {
+                            message.innerText = "It's a draw!";
+                            gameEnded = true;
+                            return;
+                        }
+
+                        // switch turn if no win/draw
                         switchTurn();
                     }
                 });
+            });
+
+            document.querySelector('#rematch').addEventListener('click', () => {
+                if (gameEnded) {
+                    clearBoard();
+                    gameEnded = false;
+                    message.innerText = "It's player 1's turn";
+                    currentPlayer = 1;
+                    moved = false;
+                }
+            });
+
+            document.querySelector('#restart').addEventListener('click', () => {
+                if (gameEnded) {
+                    clearBoard();
+                    gameEnded = false;
+                    message.innerText = "It's player 1's turn";
+                    currentPlayer = 1;
+                    moved = false;
+                    player1Score = 0;
+                    player2Score = 0;
+                    updateScores();
+                }
             });
         };
 
@@ -113,6 +149,18 @@ document.addEventListener('DOMContentLoaded', () => {
             );
         };
 
+        const isDraw = () => {
+            const cells = board.querySelectorAll('.game-cell');
+            return [...cells].every(cell => cell.firstChild) && !gameEnded;
+        };
+
+        const clearBoard = () => {
+            const cells = document.querySelectorAll('.game-cell');
+            cells.forEach((cell) => {
+                cell.innerHTML = '';
+            })
+        }
+
         const switchTurn = () => {
              if (currentPlayer === 1) {
                 currentPlayer = 2;
@@ -126,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const play = () => {
             initialize();
+
         };
 
         return {play};
