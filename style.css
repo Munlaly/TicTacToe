@@ -86,7 +86,7 @@ dialog button:hover {
     gap: 2rem;
 }
 
-#game-board {
+#gameboard {
     display: grid;
     grid-template-columns: repeat(3, 100px);
     grid-template-rows: repeat(3, 100px);
