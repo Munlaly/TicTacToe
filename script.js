@@ -38,6 +38,16 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentPlayer;
         let moved;
         let gameEnded;
+        const winningCombos = [
+            [0,1,2], // row 1
+            [3,4,5], // row 2
+            [6,7,8], // row 3
+            [0,3,6], // col 1
+            [1,4,7], // col 2
+            [2,5,8], // col 3
+            [0,4,8], // diag TL-BR
+            [2,4,6]  // diag TR-BL
+        ];
 
         const updateScores = () => {
             scoreBoard.querySelector('#player1-score span').innerText = player1Score;
@@ -57,6 +67,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     if(!cell.innerHTML && !moved){
                         cell.appendChild(generateImg(currentPlayer));
                         moved = true;
+                        if (checkWinner(currentPlayer === 1 ? 'X' : 'O')) {
+                            message.innerText = `Player ${currentPlayer} wins!`;
+                            gameEnded = true;
+                            if(currentPlayer === 1){
+                                 ++player1Score;
+                                }
+                            else{
+                                ++player2Score;
+                            }
+                            updateScores();
+                            return;
+                        }
                         switchTurn();
                     }
                 });
@@ -83,6 +105,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return img;
         }
+
+        const checkWinner = (playerSymbol) => {
+            const cells = board.querySelectorAll('.game-cell');
+            return winningCombos.some(combo => 
+                combo.every(index => cells[index].firstChild?.alt === playerSymbol )
+            );
+        };
 
         const switchTurn = () => {
              if (currentPlayer === 1) {
