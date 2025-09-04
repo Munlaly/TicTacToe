@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             hide();
             content.style.display = 'flex';
+            game.play();
         });
 
         const show = () => htmlReference.showModal();
@@ -50,8 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
 
         const updateScores = () => {
-            scoreBoard.querySelector('#player1-score span').innerText = player1Score;
-            scoreBoard.querySelector('#player2-score span').innerText = player2Score;
+            scoreBoard.querySelector('#player1-score .score').innerText = player1Score;
+            scoreBoard.querySelector('#player2-score .score').innerText = player2Score;
         };
 
         const initialize = () => {
@@ -62,6 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
             gameEnded = false;
             message.innerText = "It's player 1's turn"
             const cells = board.querySelectorAll('.game-cell');
+
+            //display player names
+            scoreBoard.querySelector('#player1-score .name').innerText = dialog.getP1Name();
+            scoreBoard.querySelector('#player2-score .name').innerText = dialog.getP2Name();
 
             // handle game
             cells.forEach((cell) => {
@@ -158,8 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const cells = document.querySelectorAll('.game-cell');
             cells.forEach((cell) => {
                 cell.innerHTML = '';
-            })
-        }
+            });
+        };
 
         const switchTurn = () => {
              if (currentPlayer === 1) {
@@ -182,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     
     
-    // content.style.display = 'none';
-    // dialog.show();
-    game.play();
+    content.style.display = 'none';
+    dialog.show();
+    
 });
