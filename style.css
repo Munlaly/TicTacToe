@@ -90,6 +90,14 @@ dialog button:hover {
     display: grid;
     grid-template-columns: repeat(3, 100px);
     grid-template-rows: repeat(3, 100px);
+    @media (width < 540px){
+        grid-template-columns: repeat(3, 75px);
+        grid-template-rows: repeat(3, 75px);
+    }
+     @media (width < 415px){
+        grid-template-columns: repeat(3, 55px);
+        grid-template-rows: repeat(3, 55px);
+    }
     gap: 5px;
     background: #333;
     padding: 5px;
@@ -99,6 +107,14 @@ dialog button:hover {
 .game-cell {
     width: 100px;
     height: 100px;
+    @media(width < 540px){
+        width: 75px;
+        height: 75px;
+    }
+    @media(width < 415px){
+        width: 55px;
+        height: 55px;
+    }
     background: white;
     border-radius: 8px;
     display: flex;
@@ -125,7 +141,7 @@ dialog button:hover {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    min-width: 150px;
+    min-width: 75px;
     padding: 1rem;
     border-radius: 10px;
     background: #f8f8f8;
